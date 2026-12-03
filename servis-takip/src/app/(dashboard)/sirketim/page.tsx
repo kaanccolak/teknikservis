@@ -2267,6 +2267,7 @@ function SirketimPageInner() {
   const [isAtamaModuAktif, setIsAtamaModuAktif] = useState(false);
   const [isAtamaModuKaydediliyor, setIsAtamaModuKaydediliyor] = useState(false);
   const [logoUploading, setLogoUploading] = useState(false);
+  const [logoRemoving, setLogoRemoving] = useState(false);
   const [logoError, setLogoError] = useState("");
   const logoInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -3164,6 +3165,28 @@ function SirketimPageInner() {
     }
   }
 
+  async function handleLogoRemove() {
+    if (isDemo) {
+      setLogoError("Demo hesapta bu işlem yapılamaz.");
+      return;
+    }
+    setLogoError("");
+    setLogoRemoving(true);
+    try {
+      const res = await fetch("/api/shop/logo", { method: "DELETE" });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setLogoError(data.error ?? "Logo kaldırılamadı");
+        return;
+      }
+      setShop((prev) => (prev ? { ...prev, logoUrl: null } : prev));
+    } catch {
+      setLogoError("Logo kaldırılamadı");
+    } finally {
+      setLogoRemoving(false);
+    }
+  }
+
   function handleGoogleConnect() {
     const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
     if (!clientId) {
@@ -3776,22 +3799,49 @@ function SirketimPageInner() {
                   style={{ display: "none" }}
                   onChange={(e) => void handleLogoFile(e.target.files?.[0])}
                 />
-                <button
-                  type="button"
-                  onClick={() => logoInputRef.current?.click()}
-                  disabled={logoUploading || isDemo}
-                  style={{
-                    padding: "8px 16px",
-                    border: "1px solid #e5e7eb",
-                    borderRadius: "8px",
-                    fontSize: "13px",
-                    background: "white",
-                    cursor: logoUploading || isDemo ? "not-allowed" : "pointer",
-                    opacity: isDemo ? 0.5 : 1,
-                  }}
-                >
-                  {logoUploading ? "Yükleniyor..." : "Logo Yükle"}
-                </button>
+                <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                  <button
+                    type="button"
+                    onClick={() => logoInputRef.current?.click()}
+                    disabled={logoUploading || logoRemoving || isDemo}
+                    style={{
+                      padding: "8px 16px",
+                      border: "1px solid #e5e7eb",
+                      borderRadius: "8px",
+                      fontSize: "13px",
+                      background: "white",
+                      cursor:
+                        logoUploading || logoRemoving || isDemo
+                          ? "not-allowed"
+                          : "pointer",
+                      opacity: isDemo ? 0.5 : 1,
+                    }}
+                  >
+                    {logoUploading ? "Yükleniyor..." : "Logo Yükle"}
+                  </button>
+                  {shop?.logoUrl ? (
+                    <button
+                      type="button"
+                      onClick={() => void handleLogoRemove()}
+                      disabled={logoUploading || logoRemoving || isDemo}
+                      style={{
+                        padding: "8px 16px",
+                        border: "1px solid #dc2626",
+                        borderRadius: "8px",
+                        fontSize: "13px",
+                        background: "white",
+                        color: "#dc2626",
+                        cursor:
+                          logoUploading || logoRemoving || isDemo
+                            ? "not-allowed"
+                            : "pointer",
+                        opacity: isDemo ? 0.5 : 1,
+                      }}
+                    >
+                      {logoRemoving ? "Kaldırılıyor..." : "Logo Kaldır"}
+                    </button>
+                  ) : null}
+                </div>
                 {logoError ? (
                   <p style={{ margin: "8px 0 0", fontSize: "12px", color: "#dc2626" }}>
                     {logoError}

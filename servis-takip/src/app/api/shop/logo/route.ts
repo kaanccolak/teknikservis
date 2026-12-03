@@ -108,3 +108,58 @@ export async function POST(request: Request) {
 
   return NextResponse.json({ logoUrl });
 }
+
+export async function DELETE(request: Request) {
+  const guard = await demoGuard();
+  if (guard) return guard;
+
+  const subCheck = await checkSubscription();
+  if (subCheck) return subCheck.error;
+
+  const shop = await getShop();
+  if (!shop) {
+    return NextResponse.json({ error: "Dükkan bilgisi alınamadı" }, { status: 401 });
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceKey) {
+    return NextResponse.json(
+      { error: "Depolama yapılandırması eksik" },
+      { status: 500 },
+    );
+  }
+
+  const admin = createClient(url, serviceKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+
+  const { error: removeError } = await admin.storage.from("logos").remove([
+    `${shop.id}-logo.png`,
+    `${shop.id}-logo.jpg`,
+    `${shop.id}-logo.webp`,
+  ]);
+  if (removeError) {
+    console.error("Logo silme hatası:", removeError);
+    return NextResponse.json({ error: "Logo silinemedi" }, { status: 500 });
+  }
+
+  const patchRes = await fetch(new URL("/api/shop", request.url), {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      cookie: request.headers.get("cookie") ?? "",
+    },
+    body: JSON.stringify({ logoUrl: null }),
+  });
+
+  if (!patchRes.ok) {
+    const data = (await patchRes.json().catch(() => ({}))) as { error?: string };
+    return NextResponse.json(
+      { error: data.error ?? "Logo kaydı silinemedi" },
+      { status: patchRes.status },
+    );
+  }
+
+  return NextResponse.json({ logoUrl: null });
+}
