@@ -67,17 +67,6 @@ export default function AdminPage() {
     })();
   }, []);
 
-  async function handleDelete(shopId: string, shopName: string) {
-    if (
-      !confirm(
-        `"${shopName}" dükkanını silmek istediğinize emin misiniz? Bu işlem geri alınamaz.`,
-      )
-    )
-      return;
-    await fetch(`/api/admin/shops/${shopId}`, { method: "DELETE" });
-    window.location.reload();
-  }
-
   async function handleExempt(shopId: string, currentExempt: boolean) {
     if (!confirm(currentExempt ? "Muafiyet kaldırılsın mı?" : "Bu dükkan muaf tutulsun mu?")) return;
     const res = await fetch(`/api/admin/shops/${shopId}/exempt`, {
@@ -719,21 +708,6 @@ export default function AdminPage() {
                     }}
                   >
                     {shop.isExempt ? "⭐ Muaf" : "Muaf Değil"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleDelete(shop.id, shop.name)}
-                    style={{
-                      background: "#fee2e2",
-                      color: "#dc2626",
-                      border: "1px solid #fca5a5",
-                      borderRadius: "6px",
-                      padding: "4px 10px",
-                      fontSize: "11px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Sil
                   </button>
                 </div>
               </div>
