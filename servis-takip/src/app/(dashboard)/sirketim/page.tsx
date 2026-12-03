@@ -3842,6 +3842,9 @@ function SirketimPageInner() {
                     </button>
                   ) : null}
                 </div>
+                <p style={{ margin: "8px 0 0", fontSize: "12px", color: "#9ca3af" }}>
+                  PNG, JPG veya WebP · Maks. 2 MB · Önerilen boyut: 400×400 px
+                </p>
                 {logoError ? (
                   <p style={{ margin: "8px 0 0", fontSize: "12px", color: "#dc2626" }}>
                     {logoError}
