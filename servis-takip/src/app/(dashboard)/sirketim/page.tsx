@@ -114,85 +114,85 @@ const DEFAULT_TEMPLATES: Record<
     label: "Teslim Alındı",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınız teslim alınmıştır. Cihazınızla ilgili gelişmeleri size bildireceğiz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   fiyat_bildirimi: {
     label: "Fiyat Bildirimi",
     defaultMessage:
       "Sayın {isim}. {seriNo} seri numaralı {cihaz} cihazınızın {fiyat} masrafı vardır. Onaylamak için lütfen bu mesajı yanıtlayın.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}", "{fiyat}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{fiyat}", "{kayıtKodu}"],
   },
   onay_bekleniyor: {
     label: "Onay Bekliyor",
     defaultMessage:
       'Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınız için onayınızı bekliyoruz. Onaylıyorsanız lütfen bu mesajı sadece "onaylıyorum" yazarak yanıtlayın.',
-    variables: ["{isim}", "{seriNo}", "{cihaz}", "{fiyat}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{fiyat}", "{kayıtKodu}"],
   },
   onay_verildi: {
     label: "Onay Verildi",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınız için onay verdiniz. Cihazınızın onarımıyla ilgili sizi bilgilendireceğiz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}", "{fiyat}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{fiyat}", "{kayıtKodu}"],
   },
   parca_bekleniyor: {
     label: "Parça Bekliyor",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınız için gerekli parçayı bekliyoruz. Parça temin edildiğinde sizi bilgilendireceğiz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   tamiri_olmuyor: {
     label: "Tamiri Olmuyor",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınızın onarımı maalesef yapılamıyor. Teknik servisimizin belirlediği neden: ({neden}) Daha fazla bilgi için teknik servisimizle iletişime geçebilirsiniz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}", "{neden}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{neden}", "{kayıtKodu}"],
   },
   sorun_gorulmedi: {
     label: "Sorun Görülmedi",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınızın arıza tespitinde herhangi bir sorun görülmedi. Cihazınızı teslim alabilirsiniz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   musteri_iade_istiyor: {
     label: "Müşteri İade İstiyor",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınızı iade almak istediğinizi belirttiniz. Cihazınızı teslim alabilirsiniz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   test_asamasinda: {
     label: "Test Aşamasında",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınızın onarımı tamamlanmış ve test aşamasındadır. Cihazınızla ilgili gelişmeleri size bildireceğiz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   onarim_tamamlandi: {
     label: "Onarım Tamamlandı",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınızın onarımı tamamlanmıştır. Tamir ücreti {fiyat}. Cihazınızı teslim alabilirsiniz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}", "{fiyat}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{fiyat}", "{kayıtKodu}"],
   },
   teslim_edildi: {
     label: "Teslim Edildi",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınız teslim edilmiştir. Bizi tercih ettiğiniz için teşekkür ederiz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   teslim_tamir_olmuyor: {
     label: "Teslim (Tamir Olmuyor)",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınız tamiri yapılamamış olup teslim edilmiştir. Bizi tercih ettiğiniz için teşekkür ederiz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   teslim_sorun_gorulmedi: {
     label: "Teslim (Sorun Görülmedi)",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınızın arıza tespitinde herhangi bir sorun görülmemiş olup teslim edilmiştir. Bizi tercih ettiğiniz için teşekkür ederiz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   teslim_musteri_iade: {
     label: "Teslim (Müşteri İade)",
     defaultMessage:
       "Sayın {isim}, {seriNo} seri numaralı {cihaz} cihazınızı iade almak istediğinizi belirttiniz ve herhangi bir işlem yapılmadan teslim edilmiştir. Bizi tercih ettiğiniz için teşekkür ederiz.",
-    variables: ["{isim}", "{seriNo}", "{cihaz}"],
+    variables: ["{isim}", "{seriNo}", "{cihaz}", "{kayıtKodu}"],
   },
   ikinci_el_satin_alindi: {
     label: "İkinci El Alım Bildirimi",
@@ -4355,7 +4355,7 @@ function SirketimPageInner() {
                 >
                   Her durum için gönderilecek mesajı özelleştirin. Değişken
                   kullanımı: {"{isim}"}, {"{seriNo}"}, {"{cihaz}"}, {"{fiyat}"},{" "}
-                  {"{neden}"}
+                  {"{neden}"}, {"{kayıtKodu}"}
                 </p>
               </div>
 
@@ -4411,6 +4411,8 @@ function SirketimPageInner() {
                           <div
                             style={{
                               display: "flex",
+                              flexWrap: "wrap",
+                              justifyContent: "flex-end",
                               gap: "8px",
                               fontSize: "11px",
                               color: "#6b7280",
@@ -4479,7 +4481,8 @@ function SirketimPageInner() {
                             .replace(/{seriNo}/g, "PS5-XA234567")
                             .replace(/{cihaz}/g, "Playstation 5")
                             .replace(/{fiyat}/g, "1.500 TL")
-                            .replace(/{neden}/g, "Ana kart hasarı")}
+                            .replace(/{neden}/g, "Ana kart hasarı")
+                            .replace(/{kayıtKodu}/g, "202605001")}
                         </div>
                         <div
                           style={{

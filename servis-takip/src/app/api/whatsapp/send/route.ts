@@ -154,7 +154,8 @@ export async function POST(req: Request) {
         .replace(/{cihaz}/g, parameters[2] ?? "")
         .replace(/{fiyat}/g, parameters[3] ?? "")
         .replace(/{neden}/g, parameters[3] ?? "")
-        .replace(/{kayitNo}/g, parameters[0] ?? "");
+        .replace(/{kayitNo}/g, parameters[0] ?? "")
+        .replace(/{kayıtKodu}/g, parameters[4] ?? "");
     }
   } else {
     // Default şablonu kullan

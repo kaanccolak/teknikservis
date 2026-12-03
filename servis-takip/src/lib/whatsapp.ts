@@ -1,5 +1,9 @@
+import { formatServiceOrderNo } from "@/lib/service-order-number";
+
 /** Meta şablon gövdesi için servis kaydı alanları (detay sayfası API yanıtı ile uyumlu) */
 export type WaTemplateOrder = {
+  id?: string;
+  orderNumber?: string | null;
   customer: { name: string };
   serialNo?: string | null;
   deviceModel?: { name: string } | null;
@@ -8,6 +12,15 @@ export type WaTemplateOrder = {
   repairFailedReason?: string | null;
   totalPrice?: number | null;
 };
+
+/** Şablon parametrelerinde {kayıtKodu} her zaman 5. sırada (indeks 4) durur. */
+function withKayitKodu(o: WaTemplateOrder, params: string[]): string[] {
+  const next = params.slice();
+  next[4] = o.id
+    ? formatServiceOrderNo({ orderNumber: o.orderNumber ?? null, id: o.id })
+    : (o.orderNumber ?? "");
+  return next;
+}
 
 /**
  * `name` alanları Meta Business’ta onaylı şablon adlarıyla birebir aynı olmalı.
@@ -147,6 +160,11 @@ export const WA_TEMPLATES: Record<
     ],
   },
 };
+
+for (const entry of Object.values(WA_TEMPLATES)) {
+  const getParams = entry.getParams;
+  entry.getParams = (o) => withKayitKodu(o, getParams(o));
+}
 
 /** İkinci el alım bildirimi (durum anahtarı değil) */
 export const WA_SECOND_HAND_PURCHASE = {

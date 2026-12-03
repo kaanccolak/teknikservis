@@ -3249,6 +3249,8 @@ function CihazKayitRoot() {
           createdWa.customerPhone,
           WA_TEMPLATES.in_service.name,
           WA_TEMPLATES.in_service.getParams({
+            id: createdWa.id,
+            orderNumber: createdWa.orderNumber,
             customer: { name: createdWa.customerName },
             serialNo: createdWa.serialNo,
             deviceModel: createdWa.deviceModel

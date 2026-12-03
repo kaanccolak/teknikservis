@@ -1179,6 +1179,7 @@ export default function ServisDetayPage() {
               order.deviceType?.name ||
               "Cihaz",
             order.totalPrice.toLocaleString("tr-TR") + " ₺",
+            formatServiceOrderNo(order),
           ],
         }),
       });
