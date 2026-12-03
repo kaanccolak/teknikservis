@@ -11,6 +11,7 @@ import QRCode from "react-qr-code";
 
 type ShopProfile = {
   name: string;
+  logoUrl?: string | null;
   receiptNotes?: string | null;
 };
 
@@ -100,6 +101,7 @@ export default function ServisFisPage() {
         svg {
           display: block !important;
         }
+        .shop-logo { display: block !important; max-height: 80px !important; }
       }
     `;
   }, [settings]);
@@ -127,6 +129,7 @@ export default function ServisFisPage() {
         const sd = shopData as ShopProfile;
         setShopProfile({
           name: sd.name,
+          logoUrl: typeof sd.logoUrl === "string" ? sd.logoUrl : null,
           receiptNotes:
             typeof sd.receiptNotes === "string" ? sd.receiptNotes : null,
         });
@@ -188,6 +191,20 @@ export default function ServisFisPage() {
           className="fis-card mx-auto max-w-[580px] rounded-lg bg-white p-10 text-black shadow-[0_2px_12px_rgba(0,0,0,0.1)]"
           style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}
         >
+          {shopProfile?.logoUrl ? (
+            <img
+              src={shopProfile.logoUrl}
+              alt=""
+              className="shop-logo"
+              style={{
+                maxHeight: "80px",
+                width: "auto",
+                objectFit: "contain",
+                display: "block",
+                marginBottom: "16px",
+              }}
+            />
+          ) : null}
           <div className="mb-6 flex items-center justify-between border-b-2 border-slate-900 pb-5">
             <div style={{ minWidth: "120px" }}>
               <p className="text-[22px] font-bold leading-tight">
