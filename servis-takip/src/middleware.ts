@@ -110,15 +110,6 @@ export async function middleware(request: NextRequest) {
   );
 
   if (isAppPath && !user) {
-    // Kök adres yönlendirme yerine landing HTML'ini döndürür; doğrulama meta etiketi
-    // / yanıtının kendi <head> bölümünde kalır.
-    if (request.nextUrl.pathname === "/") {
-      const rewriteResponse = NextResponse.rewrite(new URL("/landing", request.url));
-      supabaseResponse.cookies.getAll().forEach((cookie) => {
-        rewriteResponse.cookies.set(cookie);
-      });
-      return rewriteResponse;
-    }
     return NextResponse.redirect(new URL("/landing", request.url));
   }
 

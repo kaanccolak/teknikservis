@@ -77,10 +77,6 @@ export const metadata: Metadata = {
   verification: {
     google: "acF0jejAxOq2qcKxmXaCisP1QTv9z6we4zw9i0P4aUE",
   },
-  other: {
-    "business-profile-verification":
-      "8RYe1Ml3QGxPsA2VrsSPjpRAVWh2mac5C0CzJNsW3vw",
-  },
 };
 
 export default function RootLayout({
